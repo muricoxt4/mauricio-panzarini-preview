@@ -395,3 +395,5 @@ details[open] > p {animation:mp-sobe 360ms var(--e-saida) both}
 .more:hover svg.icone,.direct:hover svg.icone {transform:none}
 details[open] summary:after {transform:none; content:'−'}
 }
+h1 br {display:none}
+@media(min-width:960px){h1 br {display:inline}}
