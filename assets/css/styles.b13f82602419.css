@@ -5,20 +5,20 @@
 @font-face { font-family: 'Newsreader Fallback'; font-style: italic; src: local('Georgia Italic'), local('Georgia-Italic'); size-adjust: 82.4%; ascent-override: 89.2%; descent-override: 32.2%; line-gap-override: 0%; }
 @font-face { font-family: 'Hanken Fallback'; src: local('Arial'); size-adjust: 100.5%; ascent-override: 99.5%; descent-override: 30.1%; line-gap-override: 0%; }
 :root {
---mp-ink: #0F1613;
---mp-forest: #163A2E;
---mp-paper: #F2EEE5;
---mp-signal: #5FCB92;
---mp-signal-deep: #1C6B4A;
---mp-graphite: #2A322E;
---mp-stone: #CFC8B9;
---mp-mist: #A9B4AD;
---mp-slate: #55605A;
---mp-white: #FBFAF6;
+--mp-ink: #0A2129;
+--mp-forest: #123A48;
+--mp-paper: #F6EFE4;
+--mp-signal: #F28C28;
+--mp-signal-deep: #A8530A;
+--mp-graphite: #1C4654;
+--mp-stone: #D8CDBB;
+--mp-mist: #9FB3B8;
+--mp-slate: #4E6168;
+--mp-white: #FCF8F1;
 --mp-amber: #E9A23B;
---mp-paper-18: rgb(242 238 229 / .18);
---mp-ink-shadow: rgb(15 22 19 / .30);
---mp-signal-glow: rgb(95 203 146 / .35);
+--mp-paper-18: rgb(246 239 228 / .18);
+--mp-ink-shadow: rgb(10 33 41 / .30);
+--mp-signal-glow: rgb(242 140 40 / .35);
 --mp-grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 --cor-fundo: var(--mp-paper);
 --cor-superficie: var(--mp-white);
