@@ -1,0 +1,151 @@
+@font-face { font-family: 'Newsreader'; src: url('../fonts/Newsreader[opsz,wght].ttf') format('truetype'); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('../fonts/Newsreader-Italic[opsz,wght].ttf') format('truetype'); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('../fonts/HankenGrotesk[wght].ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('../fonts/HankenGrotesk-Italic[wght].ttf') format('truetype'); font-weight: 100 900; font-style: italic; font-display: swap; }
+:root {
+--mp-ink: #0F1613;
+--mp-forest: #163A2E;
+--mp-paper: #F2EEE5;
+--mp-signal: #5FCB92;
+--mp-signal-deep: #1C6B4A;
+--mp-graphite: #2A322E;
+--mp-stone: #CFC8B9;
+--mp-mist: #A9B4AD;
+--mp-slate: #55605A;
+--mp-brass: #B99A63;
+--mp-white: #FBFAF6;
+--mp-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+--mp-sans: 'Hanken Grotesk', 'Segoe UI', Arial, sans-serif;
+--mp-fs-display: 132px;
+--mp-fs-h1: 96px;
+--mp-fs-h2: 64px;
+--mp-fs-h3: 44px;
+--mp-fs-body: 34px;
+--mp-fs-small: 26px;
+--mp-fs-eyebrow: 22px;
+--mp-s1: 8px; --mp-s2: 16px; --mp-s3: 24px; --mp-s4: 32px; --mp-s5: 48px; --mp-s6: 64px; --mp-s7: 96px; --mp-s8: 128px;
+--mp-feed-margin: 88px;
+--mp-story-side: 88px;
+--mp-story-top: 250px;
+--mp-story-bottom: 360px;
+--mp-rule: 2px;
+--mp-rule-strong: 4px;
+--mp-radius: 0px;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:92px}
+body {margin:0; background:var(--mp-paper); color:var(--mp-ink); font:18px/1.6 var(--mp-sans);
+--accent:var(--mp-signal-deep); --line:var(--mp-stone); --muted:var(--mp-slate); --edge:20px}
+.ink,.forest {background:var(--mp-ink); color:var(--mp-paper); --accent:var(--mp-signal); --line:var(--mp-slate); --muted:var(--mp-mist)}
+.forest {background:var(--mp-forest)}
+[hidden] {display:none!important}
+:focus-visible {outline:3px solid var(--accent); outline-offset:4px}
+img {display:block; max-width:100%; height:auto}
+figure,p,ol,ul,h1,h2,h3 {margin:0}
+p,small {max-width:68ch}
+p+p,h2+p {margin-top:20px}
+h1,h2,h3,strong,ol li:before {font:400 clamp(40px,5vw,64px)/1.05 var(--mp-serif); font-variation-settings:'opsz' 72; letter-spacing:-.02em; text-wrap:balance}
+h1 {font-size:clamp(46px,12.7vw,92px); margin-bottom:24px}
+h2 {max-width:29ch}
+h3 {font-size:clamp(30px,3vw,40px); margin-bottom:12px}
+em,ol li:before,.label,a,strong {color:var(--accent)}
+.label {font:700 13px/1.4 var(--mp-sans); letter-spacing:.16em; text-transform:uppercase; margin-bottom:24px}
+small,figcaption,.note {display:block; font-size:15px; color:var(--muted); line-height:1.45; margin-top:14px}
+a,button,summary {cursor:pointer; min-height:44px; font-weight:600; text-underline-offset:5px}
+a {display:inline-flex; align-items:center}
+a:hover {text-decoration-thickness:2px}
+.btn {display:inline-block; font:600 17px/1.3 var(--mp-sans); padding:16px 23px; text-decoration:none; color:var(--mp-white); background:var(--mp-ink); border:0; border-radius:2px; text-align:center}
+.btn:hover {background:var(--mp-signal-deep)}
+.actions {display:flex; flex-wrap:wrap; align-items:center; gap:8px 28px; margin-top:28px}
+.skip {position:fixed; top:-100px; background:var(--mp-paper); z-index:5}
+.skip:focus {top:8px; left:12px}
+header {position:sticky; top:0; background:var(--mp-paper); border-bottom:1px solid var(--line); z-index:3}
+header>div,main>section>div,footer>div {max-width:1200px; margin:auto; width:calc(100% - 2 * var(--edge))}
+header>div {display:flex; align-items:center; gap:8px; height:72px}
+header a:first-child {min-width:0; margin-right:auto}
+header .btn {padding:12px; font-size:15px; white-space:nowrap}
+header span,nav {display:none}
+#menu {background:none; border:none; flex:0 0 44px; order:3}
+#menu:before {content:''; display:block; width:24px; height:7px; margin:auto; border-block:2px solid var(--mp-ink)}
+#menu[aria-expanded=true]+nav {display:grid; position:absolute; inset:100% 0 auto; background:var(--mp-paper); padding:16px var(--edge); border-bottom:1px solid var(--line)}
+nav a {color:inherit; text-decoration:none; font-size:16px}
+nav a:hover {text-decoration:underline}
+main>section,footer {padding-block:clamp(64px,8vw,112px)}
+#hero {padding-block:clamp(40px,4vw,64px)}
+.split,.faq,.grid,.three,ol,ul {display:grid; gap:40px}
+.split>*,.grid>* {min-width:0}
+figure {width:min(100%,490px); justify-self:center}
+figcaption {font-size:13px}
+header .btn.instagram {white-space:normal; text-align:center; max-width:155px; line-height:1.2; padding:8px}
+#status:empty {display:none}
+ol,ul {padding:0; list-style:none; gap:0 40px}
+ol,.grid,.three {margin-top:40px}
+ol {counter-reset:step}
+ol li:before {counter-increment:step; content:counter(step,decimal-leading-zero); font-size:40px; font-style:italic}
+li,article {border-top:1px solid var(--line); padding-block:20px}
+#identificacao li {display:flex; gap:24px; font-size:21px}
+ol+p,.note {margin-top:28px}
+.grid {row-gap:12px}
+#sobre img {max-width:min(100%,480px); margin:auto}
+#sobre h3 {margin-top:36px}
+#sobre li {font-size:16px; padding-block:10px}
+#como-trabalho article {border-top:2px solid; display:flex; flex-direction:column; align-items:start; padding-top:28px}
+#como-trabalho ul {margin:auto 0 24px; padding-top:24px; width:100%}
+#como-trabalho li {padding-block:10px}
+#metodo li {border:0; border-left:1px solid var(--line); padding:0 0 32px 32px}
+#metodo li:before {display:block; margin-bottom:16px}
+.three p {margin:0}
+strong {display:block; margin-bottom:12px}
+#perguntas {padding-top:0}
+.faq {border-top:1px solid var(--line); padding-top:60px}
+details {border-bottom:1px solid var(--line)}
+summary {padding:16px 0; font-size:20px; display:flex; justify-content:space-between; gap:20px}
+summary:after {content:'+'; color:var(--accent)}
+details[open] summary:after {content:'−'}
+details p {padding-bottom:24px}
+label {display:block; font-weight:600; margin-bottom:6px}
+label:not(:first-child),form .btn,form a {margin-top:20px}
+input,select,textarea {display:block; width:100%; min-height:48px; font:16px var(--mp-sans); background:var(--mp-white); color:var(--mp-ink); padding:12px; border:none; border-radius:0}
+textarea {resize:vertical}
+form .btn {background:var(--accent); color:var(--mp-ink); width:100%}
+form .btn:hover {background:var(--mp-paper)}
+#count {text-align:right; margin-top:4px}
+[role=alert] {color:var(--mp-white); margin:4px 0 0}
+footer p {margin-top:20px}
+#privacidade {display:none; font-size:16px; margin-block:32px}
+#privacidade:target {display:block}
+#privacidade h2 {font-size:32px}
+@media(min-width:520px){
+body {--edge:32px}
+header span {display:inline}
+}
+@media(min-width:768px){
+.grid,#identificacao ol,#sobre ul {grid-template-columns:repeat(2,1fr)}
+.three {grid-template-columns:repeat(3,1fr); gap:24px}
+#metodo ol {border-top:1px solid var(--line)}
+#metodo li {padding:24px 0 0; border:none}
+#hero .split {grid-template-columns:1.3fr 1fr; align-items:center}
+h1 {font-size:clamp(52px,6.2vw,88px)}
+.faq {grid-template-columns:1fr 2fr}
+}
+@media(min-width:960px){
+body {--edge:48px}
+.split,.grid {column-gap:min(6vw,88px)}
+.split {grid-template-columns:1fr 1fr}
+#sobre .split {grid-template-columns: .78fr 1fr; align-items:center}
+#hero figure {width:min(100%,490px,51vh); justify-self:end}
+#hero p {font-size:20px}
+#hero small {max-width:55ch}
+}
+@media(min-width:1050px){
+header>div {height:84px; gap:32px}
+#menu {display:none}
+nav,#menu[aria-expanded=true]+nav {display:flex; gap:24px; position:static; padding:0; border:0}
+header .btn {padding-inline:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+.reveal {animation:show .4s ease-out}
+@keyframes show {from {opacity:0; transform:translateY(12px)}}
+}
+/* prévia: no celular o botão do topo mostra só "Instagram" (o nome acessível continua completo) */
+@media(max-width:519px){header .btn.instagram{font-size:0;max-width:none;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;line-height:1}header .btn.instagram::after{content:"Instagram";font-size:15px;line-height:1}}
